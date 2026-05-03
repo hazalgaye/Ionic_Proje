@@ -1,0 +1,96 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title> Harcama Takip Uygulaması </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Yeni Harcama Ekle</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          label="Harcama Adı"
+          labelPlacement="floating"
+          placeholder="Örn: Market Alışverişi"
+          [(ngModel)]="expenseName"
+        >
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="number"
+          label="Tutar (TL)"
+          labelPlacement="floating"
+          placeholder="Örn: 250"
+          [(ngModel)]="expenseAmount"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Kategori"
+          labelPlacement="floating"
+          [(ngModel)]="expenseCategory"
+        >
+          <ion-select-option *ngFor="let cat of categories" [value]="cat"
+            >{{ cat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-button
+        (click)="addNewExpense()"
+        id="open-toast"
+        expand="block"
+        class="ion-margin-top"
+        color="warning"
+        >Harcama Ekle
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="ion-text-center">
+    Toplam Harcama: <strong>{{ totalAmount }} TL</strong>
+  </h2>
+  <h3>Geçmiş Harcamalar</h3>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let expense of expenses; let i = index">
+      <ion-item>
+        <ion-label>
+          <h2>{{ expense.name }}</h2>
+
+          <p>{{ expense.category }} | {{ expense.date }}</p>
+        </ion-label>
+        <ion-note slot="end" color="danger"
+          ><b>{{ expense.amount }} TL</b></ion-note
+        >
+      </ion-item>
+      <ion-item-options>
+        <ion-item-option
+          color="danger"
+          (click)="deleteExpense(i)"
+          >Sil</ion-item-option
+        >
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-toast
+    [isOpen]="isOpen"
+    message="Harcama başarı ile kayıt edildi."
+    [duration]="5000"
+  >
+  </ion-toast>
+  <ion-toast
+    [isOpen]="isDeleteOpen"
+    message="Harcama başarı ile silindi."
+    [duration]="5000"
+  >
+  </ion-toast>
+</ion-content>
